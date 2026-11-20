@@ -6,7 +6,7 @@ export const product = [
         price: 45000,
         category: "Rose",
         stock: 10,
-        image: "../IMAGES/red-rose.jpg"
+        image: "../IMAGES/FLOWERS/red-rose.jpg"
     },
     {
         id: 2,
@@ -14,19 +14,67 @@ export const product = [
         price: 55000,
         category: "Lilies",
         stock: 7,
-        image: "../IMAGES/white-lilies.jpg"
-    }
+        image: "../IMAGES/FLOWERS/white-lilies.jpg"
+    },
+    {
+        id: 3,
+        name: "Wedding flower",
+        price: 120000,
+        category: "Wedding Flowers",
+        stock: 7,
+        image: "../IMAGES/FLOWERS/wedding-flowers.jpg"
+    },
+    {
+        id: 4,
+        name: "birthday flower",
+        price: 65000,
+        category: "Birthday Flowers",
+        stock: 7,
+        image: "../IMAGES/FLOWERS/wedding-flowers.jpg"
+    },
+    {
+        id: 5,
+        name: "gift arrangement",
+        price: 85000,
+        category: "Gift Arrangements",
+        stock: 7,
+        image: "../IMAGES/FLOWERS/gift-arrangement.jpg"
+    },
 ];
 
 
 // Display all products
-export const displayProduct = () => {
+export const displayProduct = (searchText = "") => {
 
-    const display = document.querySelector(".lilies");
+    const display = document.querySelector(".product-sections");
 
     if (!display) return;
 
-    display.innerHTML = product.map((flower) => {
+    const categories = [
+        "Rose",
+        "Lilies",
+        "Wedding Flowers",
+        "Birthday Flowers",
+        "Gift Arrangements"
+    ];
+    categories.forEach((category) => {
+
+        const section = document.createElement("section");
+        section.className = category.toLowerCase().replaceAll(" ", "-");
+
+        const heading = document.createElement("h2");
+
+        heading.textContent = category;
+        section.appendChild(heading);
+        display.appendChild(section);
+
+    });
+
+    const filteredProducts = product.filter((flower) => {
+        return flower.name.toLowerCase().includes(searchText.toLowerCase());
+    });
+
+    display.innerHTML = filteredProducts.map((flower) => {
 
         return `
             <div class="imagediv">

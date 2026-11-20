@@ -5,6 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <meta name="description" content="Discover beautiful flower bouquets and arrangements at Bloom&Blossom.">
+
     <title>Bloom&Blossom | Flower Shop</title>
 
     <link rel="stylesheet" href="../CSS/style.css">
@@ -13,75 +15,113 @@
 <body>
 
     <!-- Navigation -->
-    <nav class="navbar">
+    <header class="header">
 
-    </nav>
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                Bloom&Blossom
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#flowers">Shop Flowers</a></li>
+                <li><a href="#footer">Contact</a></li>
+                <li><a href="cart.html">Cart</a></li>
+            </ul>
+
+        </nav>
+
+    </header>
 
 
     <!-- Hero Section -->
     <section class="hero">
 
+        <div class="hero-content">
+
+            <h1>Flowers That Speak From The Heart</h1>
+
+            <p>
+                Beautiful flowers for every occasion.
+                Make every moment special with Bloom&Blossom.
+            </p>
+
+        </div>
+
+
         <!-- Search Section -->
         <section class="search">
-            <input type="text" class="search-bar" placeholder="Search flowers...">
 
-            <button class="search-button">Search</button>
+            <input type="text" class="search-bar" placeholder="Search flowers..." aria-label="Search flowers">
+
+            <button type="button" class="search-button">
+                Search
+            </button>
+
         </section>
 
 
-        <!-- Category Filter Section -->
+        <!-- Category Filters -->
         <section class="category-filters">
 
-            <button data-category="all">All</button>
-            <button data-category="Rose">Roses</button>
-            <button data-category="Lilies">Lilies</button>
-            <button data-category="Bouquets">Bouquets</button>
+            <button type="button" data-category="all">
+                All
+            </button>
+
+            <button type="button" data-category="Rose">
+                Roses
+            </button>
+
+            <button type="button" data-category="Lilies">
+                Lilies
+            </button>
+
+            <button type="button" data-category="Wedding">
+                Wedding Flowers
+            </button>
+
+            <button type="button" data-category="Birthday">
+                Birthday Flowers
+            </button>
+
+            <button type="button" data-category="Gift">
+                Gift Arrangements
+            </button>
 
         </section>
 
     </section>
 
 
-    <!-- Product Categories Section -->
-    <main class="product-sections">
-
-        <section class="roses">
-            <h2>Roses</h2>
-        </section>
-
-        <section class="bouquets">
-            <h2>Bouquets</h2>
-        </section>
-
-        <section class="lilies">
-            <h2>Lilies</h2>
-        </section>
-
-        <section class="wedding-flowers">
-            <h2>Wedding Flowers</h2>
-        </section>
-
-        <section class="birthday-flowers">
-            <h2>Birthday Flowers</h2>
-        </section>
-
-        <section class="gift-arrangements">
-            <h2>Gift Arrangements</h2>
-        </section>
-
-    </main>
-
+    <!-- Main Product Section -->
+    <main class="product-sections"></main>
 
     <!-- Footer -->
-    <footer class="footer">
+    <footer class="footer" id="footer">
+
+        <div class="footer-content">
+
+            <h2>Bloom&Blossom</h2>
+
+            <p>
+                Bringing beauty and happiness through flowers.
+            </p>
+
+            <p>
+                &copy; 2026 Bloom&Blossom.
+                All rights reserved.
+            </p>
+
+        </div>
 
     </footer>
 
 
     <!-- JavaScript -->
-    <script src="../SCRIPTS/main.js" type="module"></script>
+    <script src="../SCRIPTS/main.js" type="module">
+    </script>
 
 </body>
 
 </html>
-```

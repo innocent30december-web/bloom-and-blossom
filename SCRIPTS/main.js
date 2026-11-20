@@ -127,4 +127,10 @@ const sampleRatings = [5, 3, 4];
 
 console.log(calculateAverage(sampleRatings)); // 4
 
+
+const searchBar = document.querySelector(".search-bar");
+searchBar.addEventListener("input", () => {
+    const searchText = searchBar.value;
+    displayProduct(searchText);
+})
 document.title = "bloom&blossom"
