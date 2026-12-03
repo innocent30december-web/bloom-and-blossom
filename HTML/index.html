@@ -14,7 +14,7 @@
 
 <body>
 
-    <!-- Navigation -->
+    <!-- Header and Navigation -->
     <header class="header">
 
         <nav class="navbar">
@@ -26,7 +26,7 @@
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="#flowers">Shop Flowers</a></li>
-                <li><a href="#footer">Contact</a></li>
+                <li><a href="#contact">Contact</a></li>
                 <li><a href="cart.html">Cart</a></li>
             </ul>
 
@@ -49,53 +49,129 @@
 
         </div>
 
-
-        <!-- Search Section -->
-        <section class="search">
-
-            <input type="text" class="search-bar" placeholder="Search flowers..." aria-label="Search flowers">
-
-            <button type="button" class="search-button">
-                Search
-            </button>
-
-        </section>
+    </section>
 
 
-        <!-- Category Filters -->
-        <section class="category-filters">
+    <!-- Search Section -->
+    <section class="search" aria-label="Search flowers">
 
-            <button type="button" data-category="all">
-                All
-            </button>
+        <input type="text" class="search-bar" placeholder="Search flowers..." aria-label="Search flowers">
 
-            <button type="button" data-category="Rose">
-                Roses
-            </button>
+        <button type="button" class="search-button">
+            Search
+        </button>
 
-            <button type="button" data-category="Lilies">
-                Lilies
-            </button>
+    </section>
 
-            <button type="button" data-category="Wedding">
-                Wedding Flowers
-            </button>
 
-            <button type="button" data-category="Birthday">
-                Birthday Flowers
-            </button>
+    <!-- Category Filters -->
+    <section class="category-filters" aria-label="Flower categories">
 
-            <button type="button" data-category="Gift">
-                Gift Arrangements
-            </button>
+        <button type="button" data-category="all">
+            All
+        </button>
 
-        </section>
+        <button type="button" data-category="Rose">
+            Roses
+        </button>
+
+        <button type="button" data-category="Lilies">
+            Lilies
+        </button>
+
+        <button type="button" data-category="Wedding Flowers">
+            Wedding Flowers
+        </button>
+
+        <button type="button" data-category="Birthday Flowers">
+            Birthday Flowers
+        </button>
+
+        <button type="button" data-category="Gift Arrangements">
+            Gift Arrangements
+        </button>
 
     </section>
 
 
     <!-- Main Product Section -->
-    <main class="product-sections"></main>
+    <main class="product-sections" id="flowers">
+
+    </main>
+
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+
+        <div class="contact-content">
+
+            <h2>Get In Touch</h2>
+
+            <p>
+                We'd love to hear from you.
+                Contact Bloom&Blossom for orders and inquiries.
+            </p>
+
+
+            <!-- Contact Information -->
+            <div class="contact-info">
+
+                <h3>Contact Information</h3>
+
+                <p>
+                    <strong>Email:</strong>
+                    <a href="mailto:info@bloomandblossom.com">
+                        info@bloomandblossom.com
+                    </a>
+                </p>
+
+                <p>
+                    <strong>Phone:</strong>
+                    <a href="tel:0777314741">
+                        0777314741
+                    </a>
+                </p>
+
+                <p>
+                    <strong>Location:</strong>
+                    Gulu City, Uganda
+                </p>
+
+            </div>
+
+
+            <!-- Contact Form -->
+
+
+            <!-- Contact Form -->
+            <form class="contact-form" action="#" method="POST">
+
+                <!-- Customer Name -->
+                <label for="customer-name">Your Name</label>
+                <input type="text" id="customer-name" name="customerName" placeholder="Enter your name"
+                    autocomplete="name" required>
+
+                <!-- Customer Email -->
+                <label for="customer-email">Your Email</label>
+                <input type="email" id="customer-email" name="customerEmail" placeholder="Enter your email"
+                    autocomplete="email" required>
+
+                <!-- Customer Message -->
+                <label for="customer-message">Your Message</label>
+                <textarea id="customer-message" name="customerMessage" placeholder="How can we help you?" rows="5"
+                    required></textarea>
+
+                <!-- Submit Button -->
+                <button type="submit">Send Message</button>
+
+            </form>
+
+
+
+        </div>
+
+    </section>
+
 
     <!-- Footer -->
     <footer class="footer" id="footer">
@@ -119,8 +195,7 @@
 
 
     <!-- JavaScript -->
-    <script src="../SCRIPTS/main.js" type="module">
-    </script>
+    <script src="../SCRIPTS/main.js" type="module"></script>
 
 </body>
 
