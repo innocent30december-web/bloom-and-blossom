@@ -15,3 +15,107 @@
     cursor: pointer;
     transition: color 0.2s ease;
 }
+
+
+/* Contact Form */
+.contact-form {
+    width: 100%;
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Contact Form Labels */
+.contact-form label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+    margin-top: 8px;
+}
+
+/* Contact Form Inputs */
+.contact-form input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+/* Input Focus Effect */
+.contact-form input:focus {
+    border-color: #b76e79;
+    box-shadow: 0 0 5px rgba(183, 110, 121, 0.3);
+}
+
+/* Input Focus Effect */
+.contact-form input:focus {
+    border-color: #b76e79;
+    box-shadow: 0 0 5px rgba(183, 110, 121, 0.3);
+}
+
+/* Contact Form Textarea */
+.contact-form textarea {
+    width: 100%;
+    min-height: 150px;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: inherit;
+    resize: vertical;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.contact-form textarea:focus {
+    border-color: #b76e79;
+    box-shadow: 0 0 5px rgba(183, 110, 121, 0.3);
+}
+
+/* Contact Form Submit Button */
+.contact-form button {
+    padding: 12px 20px;
+    background-color: #b76e79;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.contact-form button:hover {
+    background-color: #98545f;
+}
+
+/* Mobile Responsiveness */
+@media screen and (max-width: 600px) {
+
+    .contact-form {
+        width: 100%;
+        padding: 15px;
+        margin: 20px auto;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+        font-size: 14px;
+    }
+
+    .contact-form button {
+        width: 100%;
+        padding: 14px;
+    }
+
+}
+
+.contact-form {
+    box-sizing: border-box;
+}
