@@ -30,7 +30,7 @@ export const product = [
         price: 65000,
         category: "Birthday Flowers",
         stock: 7,
-        image: "../IMAGES/FLOWERS/wedding-flowers.jpg"
+        image: "../IMAGES/FLOWERS/birthday-flowers.jpg"
     },
     {
         id: 5,
@@ -43,13 +43,18 @@ export const product = [
 ];
 
 
-// Display all products
+
+// Display products by category
 export const displayProduct = (searchText = "") => {
 
     const display = document.querySelector(".product-sections");
 
     if (!display) return;
 
+    // Clear previous products
+    display.innerHTML = "";
+
+    // Available categories
     const categories = [
         "Rose",
         "Lilies",
@@ -57,66 +62,103 @@ export const displayProduct = (searchText = "") => {
         "Birthday Flowers",
         "Gift Arrangements"
     ];
-    categories.forEach((category) => {
 
-        const section = document.createElement("section");
-        section.className = category.toLowerCase().replaceAll(" ", "-");
-
-        const heading = document.createElement("h2");
-
-        heading.textContent = category;
-        section.appendChild(heading);
-        display.appendChild(section);
-
-    });
-
+    // Filter products using search text
     const filteredProducts = product.filter((flower) => {
         return flower.name.toLowerCase().includes(searchText.toLowerCase());
     });
 
-    display.innerHTML = filteredProducts.map((flower) => {
+    // Check whether any products match
+    if (filteredProducts.length === 0) {
 
-        return `
-            <div class="imagediv">
+        display.innerHTML = `
+            <p class="no-products">
+                No matching flowers found. Please try another search.
+            </p>
+        `;
 
-                <img src="${flower.image}" alt="${flower.name}">
+        return;
+    }
 
-                <h3>${flower.name}</h3>
+    // Display products under their categories
+    categories.forEach((category) => {
 
-                <span>UGX ${flower.price.toLocaleString()}</span>
+        // Get products belonging to this category
+        const categoryProducts = filteredProducts.filter((flower) => {
+            return flower.category === category;
+        });
 
-                <div class="product-rating">
+        // Hide categories without matching products
+        if (categoryProducts.length === 0) return;
 
-                    <p>Rate this flower:</p>
+        // Create category section
+        const section = document.createElement("section");
 
-                    <div class="stars">
+        section.className = "product-category";
 
-                        ${[1, 2, 3, 4, 5].map((rating) => `
-                            <button
-                                type="button"
-                                data-rating="${rating}"
-                                data-id="${flower.id}"
-                            >★</button>
-                        `).join("")}
+        // Create category heading
+        const heading = document.createElement("h2");
 
-                        <span class="rating-value">0.0</span>
+        heading.textContent = category;
+
+        section.appendChild(heading);
+
+        // Create product grid
+        const productGrid = document.createElement("div");
+
+        productGrid.className = "product-grid";
+
+        // Create product cards
+        productGrid.innerHTML = categoryProducts.map((flower) => {
+
+            return `
+                <div class="imagediv">
+
+                    <img src="${flower.image}" alt="${flower.name}">
+
+                    <h3>${flower.name}</h3>
+
+                    <span>UGX ${flower.price.toLocaleString()}</span>
+
+                    <div class="product-rating">
+
+                        <p>Rate this flower:</p>
+
+                        <div class="stars">
+
+                            ${[1, 2, 3, 4, 5].map((rating) => `
+                                <button
+                                    type="button"
+                                    data-rating="${rating}"
+                                    data-id="${flower.id}"
+                                >★</button>
+                            `).join("")}
+
+                            <span class="rating-value">0.0</span>
+
+                        </div>
+
+                        <p class="rating-message"></p>
 
                     </div>
 
-                    <p class="rating-message"></p>
+                    <button
+                        class="add-to-cart"
+                        data-id="${flower.id}"
+                    >
+                        Add to Cart
+                    </button>
 
                 </div>
+            `;
 
-                <button
-                    class="add-to-cart"
-                    data-id="${flower.id}"
-                >
-                    Add to Cart
-                </button>
+        }).join("");
 
-            </div>
-        `;
+        section.appendChild(productGrid);
 
-    }).join("");
+        // Add completed section to the page
+        display.appendChild(section);
+
+    });
 
 };
