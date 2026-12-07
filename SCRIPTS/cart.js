@@ -122,3 +122,5 @@ document.addEventListener("click", (event) => {
         displayCart();
     }
 });
+
+console.log(cart)

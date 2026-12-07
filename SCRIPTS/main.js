@@ -134,3 +134,28 @@ searchBar.addEventListener("input", () => {
     displayProduct(searchText);
 })
 document.title = "bloom&blossom"
+
+
+// =====================================
+// 6. HANDLE ADD TO CART
+// =====================================
+
+document.addEventListener("click", (event) => {
+
+    const button = event.target.closest(".add-to-cart");
+
+    if (!button) return;
+
+    const flowerId = Number(button.dataset.id);
+
+    const selectedFlower = product.find(
+        (flower) => flower.id === flowerId
+    );
+
+    if (!selectedFlower) return;
+
+    addToCart(selectedFlower);
+
+    console.log("Added to cart:", selectedFlower.name);
+
+});

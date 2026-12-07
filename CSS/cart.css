@@ -1,0 +1,300 @@
+/* =====================================
+   1. CSS RESET
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =====================================
+   2. GENERAL PAGE STYLING
+===================================== */
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #faf7f7;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* =====================================
+   3. SHOPPING CART SECTION
+===================================== */
+
+.cart-section {
+    width: 90%;
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 30px;
+
+    background-color: #fff;
+    border-radius: 12px;
+
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+}
+
+/* Cart Heading */
+
+.cart-section h2 {
+    font-size: 28px;
+    color: #98545f;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+
+/* =====================================
+   4. INDIVIDUAL CART ITEMS
+===================================== */
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 20px;
+    margin-bottom: 20px;
+
+    background-color: #fff;
+    border: 1px solid #eee;
+    border-radius: 10px;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+
+    transition: box-shadow 0.3s ease;
+}
+
+/* Subtle hover effect */
+
+.cart-item:hover {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+/* =====================================
+   5. CART FLOWER IMAGES
+===================================== */
+
+.cart-item img {
+    width: 110px;
+    height: 110px;
+
+    object-fit: cover;
+
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    flex-wrap: wrap;
+    min-width: 0;
+    max-width: 100%;
+}
+
+
+/* =====================================
+   7. QUANTITY CONTROLS
+===================================== */
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Increase and decrease buttons */
+
+.quantity-controls button {
+    width: 32px;
+    height: 32px;
+
+    border: none;
+    border-radius: 6px;
+
+    background-color: #98545f;
+    color: #fff;
+
+    font-size: 18px;
+    cursor: pointer;
+
+    transition: background-color 0.3s ease;
+}
+
+/* Button hover effect */
+
+.quantity-controls button:hover {
+    background-color: #7d414c;
+}
+
+/* Quantity number */
+
+.quantity-controls span {
+    font-size: 15px;
+    font-weight: bold;
+    color: #333;
+}
+
+
+/* =====================================
+   8. REMOVE FROM CART BUTTON
+===================================== */
+
+.remove-from-cart {
+    padding: 8px 16px;
+
+    border: none;
+    border-radius: 6px;
+
+    background-color: #f5e6e8;
+    color: #98545f;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+/* Hover effect */
+
+.remove-from-cart:hover {
+    background-color: #98545f;
+    color: #fff;
+}
+
+/* =====================================
+   9. CART TOTAL
+===================================== */
+
+.cart-total {
+    margin-top: 30px;
+    padding: 20px;
+
+    text-align: right;
+
+    font-size: 22px;
+    font-weight: bold;
+
+    color: #98545f;
+
+    border-top: 1px solid #eee;
+}
+
+
+/* =====================================
+   10. CHECKOUT BUTTON
+===================================== */
+
+.checkout-btn {
+    display: inline-block;
+
+    padding: 12px 28px;
+
+    background-color: #98545f;
+    color: #fff;
+
+    text-decoration: none;
+    text-align: center;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    border: none;
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.3s ease,
+        transform 0.2s ease;
+}
+
+/* Hover effect */
+
+.checkout-btn:hover {
+    background-color: #7d414c;
+    transform: translateY(-2px);
+}
+
+/* =====================================
+   11. CART SUMMARY
+===================================== */
+
+.cart-summary {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 15px;
+}
+
+/* =====================================
+   12. MOBILE RESPONSIVENESS
+===================================== */
+
+@media (max-width: 768px) {
+
+    /* Cart container */
+
+    .cart-section {
+        width: 95%;
+        margin: 25px auto;
+        padding: 20px;
+    }
+
+    /* Cart heading */
+
+    .cart-section h2 {
+        font-size: 24px;
+    }
+
+    /* Individual cart items */
+
+    .cart-item {
+        gap: 12px;
+        padding: 15px;
+    }
+
+    /* Flower images */
+
+    .cart-item img {
+        width: 85px;
+        height: 85px;
+    }
+
+    /* Flower names */
+
+    .cart-item h3 {
+        font-size: 16px;
+    }
+
+    /* Price and subtotal */
+
+    .cart-item p {
+        font-size: 13px;
+    }
+
+    /* Cart total */
+
+    .cart-total {
+        font-size: 19px;
+    }
+
+    /* Checkout button */
+
+    .checkout-btn {
+        padding: 11px 22px;
+        font-size: 14px;
+    }
+}
