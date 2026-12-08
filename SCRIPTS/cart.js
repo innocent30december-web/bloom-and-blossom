@@ -65,6 +65,32 @@ export const displayCart = () => {
         </div>
     `;
     });
+    if (cart.length === 0) {
+
+
+        cartItems.innerHTML = `
+    <div class="empty-cart">
+        <h3>Your cart is empty 🌸</h3>
+        <p>You haven't added any flowers yet.</p>
+        <p>Explore our beautiful collection and find something special!</p>
+
+       <a href="index.html#flowers" class="shop-now-btn">
+    Shop Now
+</a>
+    </div>
+`;
+
+
+        cartTotal.style.display = "none";
+
+        document.querySelector(".checkout-btn").style.display = "none";
+
+        return;
+    }
+
+    cartTotal.style.display = "block";
+
+    document.querySelector(".checkout-btn").style.display = "inline-block";
 
     if (cartTotal) {
         cartTotal.textContent = `Total: UGX ${total.toLocaleString()}`;

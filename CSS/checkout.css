@@ -1,0 +1,405 @@
+/* =========================================
+   BLOOM & BLOSSOM
+   CHECKOUT PAGE STYLING
+========================================= */
+
+
+/* =========================================
+   1. CSS RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   2. ROOT VARIABLES
+========================================= */
+
+:root {
+    --primary-color: #98545f;
+    --primary-hover: #81434e;
+    --text-color: #333333;
+    --muted-color: #777777;
+    --background-color: #faf8f7;
+    --card-color: #ffffff;
+    --border-color: #e9e2e1;
+}
+
+
+/* =========================================
+   3. GENERAL PAGE STYLING
+========================================= */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   4. CHECKOUT HEADER
+========================================= */
+
+.checkout-header {
+    width: 100%;
+    padding: 14px 6%;
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--border-color);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    color: var(--primary-color);
+    font-size: 21px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.checkout-header nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.checkout-header nav a {
+    color: var(--text-color);
+    font-size: 13px;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.checkout-header nav a:hover {
+    color: var(--primary-color);
+}
+
+
+/* =========================================
+   5. MAIN CHECKOUT CONTAINER
+========================================= */
+
+.checkout-container {
+    width: 92%;
+    max-width: 850px;
+    margin: 30px auto;
+}
+
+.checkout-container h1 {
+    font-size: 27px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.checkout-container>p {
+    color: var(--muted-color);
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+
+/* =========================================
+   6. CHECKOUT GRID LAYOUT
+========================================= */
+
+.checkout-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 0.9fr;
+    gap: 18px;
+    align-items: start;
+}
+
+
+/* =========================================
+   7. CUSTOMER DETAILS CARD
+========================================= */
+
+.customer-details,
+.order-summary {
+    background-color: var(--card-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 21px;
+}
+
+.customer-details h2,
+.order-summary h2 {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 17px;
+}
+
+
+/* =========================================
+   8. CHECKOUT FORM
+========================================= */
+
+.checkout-form {
+    width: 100%;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group textarea {
+    display: block;
+    width: 100%;
+    padding: 10px 11px;
+
+    border: 1px solid #ded8d7;
+    border-radius: 5px;
+
+    background-color: #ffffff;
+    color: var(--text-color);
+
+    font-family: inherit;
+    font-size: 13px;
+
+    outline: none;
+    transition: border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.form-group input {
+    min-height: 39px;
+}
+
+.form-group textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(152, 84, 95, 0.10);
+}
+
+
+/* =========================================
+   9. FORM VALIDATION MESSAGES
+========================================= */
+
+.error-message {
+    display: block;
+    color: #c0392b;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+
+/* =========================================
+   10. PLACE ORDER BUTTON
+========================================= */
+
+.place-order {
+    width: 100%;
+    padding: 11px 15px;
+
+    border: none;
+    border-radius: 5px;
+
+    background-color: var(--primary-color);
+    color: #ffffff;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+
+    transition: background-color 0.2s ease,
+        transform 0.15s ease;
+}
+
+.place-order:hover {
+    background-color: var(--primary-hover);
+}
+
+.place-order:active {
+    transform: scale(0.98);
+}
+
+.place-order:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   11. ORDER SUMMARY
+========================================= */
+
+.checkout-items {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.checkout-items>* {
+    font-size: 13px;
+}
+
+.checkout-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 18px;
+    padding-top: 13px;
+
+    border-top: 1px solid var(--border-color);
+    font-size: 13px;
+}
+
+.checkout-grand-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+
+/* =========================================
+   12. CHECKOUT FOOTER
+========================================= */
+
+.checkout-footer {
+    margin-top: 35px;
+    padding: 17px 6%;
+
+    background-color: #ffffff;
+    border-top: 1px solid var(--border-color);
+
+    text-align: center;
+    color: var(--muted-color);
+    font-size: 12px;
+}
+
+
+/* =========================================
+   13. TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 850px) {
+
+    .checkout-container {
+        max-width: 700px;
+    }
+
+    .checkout-layout {
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 14px;
+    }
+
+    .customer-details,
+    .order-summary {
+        padding: 17px;
+    }
+}
+
+
+/* =========================================
+   14. MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 650px) {
+
+    .checkout-header {
+        padding: 13px 5%;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .checkout-header nav {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .checkout-header nav a {
+        font-size: 12px;
+    }
+
+    .checkout-container {
+        width: 92%;
+        margin: 24px auto;
+    }
+
+    .checkout-container h1 {
+        font-size: 24px;
+    }
+
+    .checkout-layout {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .customer-details,
+    .order-summary {
+        padding: 18px;
+    }
+
+    .checkout-footer {
+        margin-top: 25px;
+    }
+}
+
+
+/* =========================================
+   15. SMALL MOBILE DEVICES
+========================================= */
+
+@media (max-width: 380px) {
+
+    .checkout-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .checkout-header nav {
+        width: 100%;
+        gap: 12px;
+    }
+
+    .checkout-header nav a {
+        font-size: 11px;
+    }
+
+    .checkout-container {
+        width: 94%;
+    }
+
+    .customer-details,
+    .order-summary {
+        padding: 15px;
+    }
+}

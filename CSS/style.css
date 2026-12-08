@@ -883,3 +883,57 @@ textarea:focus-visible {
         font-size: 11px;
     }
 }
+
+
+/* =====================================
+   SMOOTH PAGE TRANSITIONS
+===================================== */
+
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root) {
+    animation: page-fade-out 0.25s ease forwards;
+}
+
+::view-transition-new(root) {
+    animation: page-fade-in 0.35s ease forwards;
+}
+
+
+/* =====================================
+   SMOOTH PAGE TRANSITIONS
+===================================== */
+
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root) {
+    animation: page-fade-out 0.6s ease forwards;
+}
+
+::view-transition-new(root) {
+    animation: page-fade-in 0.8s ease forwards;
+}
+
+@keyframes page-fade-out {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes page-fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
