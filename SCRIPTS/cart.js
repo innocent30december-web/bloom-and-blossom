@@ -43,8 +43,7 @@ export const displayCart = () => {
         cartItems.innerHTML += `
         <div class="cart-item">
 
-            <img src="../${flower.image}" alt="${flower.name}">
-
+           <img src="${flower.image}" alt="${flower.name}">
             <h3>${flower.name}</h3>
 
             <p>Price per bouquet: UGX ${flower.price.toLocaleString()}</p>
