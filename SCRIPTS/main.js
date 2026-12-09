@@ -1,17 +1,27 @@
 
 import { product, displayProduct } from "./product.js";
-import { cart, addToCart, displayCart } from "./cart.js";
+
+import {
+    cart,
+    addToCart,
+    displayCart,
+    updateCartCount
+} from "./cart.js";
 
 
 // =====================================
-// 1. DISPLAY PRODUCTS
+// 1. INITIALISE THE APPLICATION
 // =====================================
+
+document.title = "Bloom&Blossom | Flower Shop";
 
 displayProduct();
+displayCart();
+updateCartCount();
 
 
 // =====================================
-// 2. RETRIEVE SAVED RATINGS
+// 2. RETRIEVE SAVED PRODUCT RATINGS
 // =====================================
 
 const ratings = JSON.parse(
@@ -20,57 +30,244 @@ const ratings = JSON.parse(
 
 
 // =====================================
-// 3. RESTORE SAVED PRODUCT RATINGS
+// 3. RESTORE PRODUCT RATINGS
 // =====================================
 
-document.querySelectorAll(".stars").forEach((starGroup) => {
+const restoreRatings = () => {
 
-    // Get the flower ID
-    const firstStar = starGroup.querySelector("button");
+    document.querySelectorAll(".stars").forEach((starGroup) => {
 
-    if (!firstStar) return;
+        const firstStar = starGroup.querySelector("button");
 
-    const flowerId = Number(firstStar.dataset.id);
+        if (!firstStar) return;
 
-    // Retrieve saved rating
-    const savedRating = ratings[flowerId] || 0;
+        const flowerId = Number(firstStar.dataset.id);
 
-    // Restore numerical rating
-    const ratingValue = starGroup.querySelector(".rating-value");
+        const savedRating = Number(ratings[flowerId]) || 0;
 
-    if (ratingValue) {
-        ratingValue.textContent = savedRating.toFixed(1);
-    }
+        const ratingValue =
+            starGroup.querySelector(".rating-value");
 
-    // Restore star colours
-    starGroup.querySelectorAll("button").forEach((star) => {
+        if (ratingValue) {
+            ratingValue.textContent = savedRating.toFixed(1);
+        }
 
-        const starRating = Number(star.dataset.rating);
+        starGroup.querySelectorAll("button").forEach((star) => {
 
-        star.style.color =
-            starRating <= savedRating ? "gold" : "lightgray";
+            const starRating = Number(star.dataset.rating);
+
+            star.style.color =
+                starRating <= savedRating ? "gold" : "lightgray";
+
+        });
 
     });
 
-});
+};
+
+restoreRatings();
 
 
 // =====================================
-// 4. HANDLE STAR RATING CLICKS
+// 4. CALCULATE AVERAGE RATING
 // =====================================
 
-document.querySelectorAll(".stars button").forEach((button) => {
+const calculateAverage = (ratingList) => {
 
-    button.addEventListener("click", () => {
+    if (!ratingList.length) return 0;
 
-        const rating = Number(button.dataset.rating);
-        const flowerId = Number(button.dataset.id);
+    const total = ratingList.reduce(
+        (sum, rating) => sum + rating,
+        0
+    );
 
-        // Get stars belonging to this flower
-        const stars = button.parentElement.querySelectorAll("button");
+    return total / ratingList.length;
+
+};
+
+
+// =====================================
+// 5. SEARCH FLOWERS
+// =====================================
+
+const searchBar = document.querySelector(".search-bar");
+
+if (searchBar) {
+
+    searchBar.addEventListener("input", () => {
+
+        const searchText = searchBar.value.trim();
+
+        displayProduct(searchText);
+
+        // Restore ratings after products are rendered
+        restoreRatings();
+
+    });
+
+}
+
+
+// =====================================
+// 6. CART POPUP FUNCTIONS
+// =====================================
+
+const cartPopup = document.querySelector(".cart-popup");
+
+let previousFocus = null;
+
+
+// OPEN POPUP
+
+const openCartPopup = (button) => {
+
+    if (!cartPopup) return;
+
+    previousFocus = button;
+
+    cartPopup.classList.add("active");
+
+    cartPopup.setAttribute("aria-hidden", "false");
+
+    const continueButton =
+        cartPopup.querySelector(".continue-shopping");
+
+    if (continueButton) {
+        continueButton.focus();
+    }
+
+};
+
+
+// CLOSE POPUP
+
+const closeCartPopup = () => {
+
+    if (!cartPopup) return;
+
+    // Release focus from the popup before hiding it
+    if (cartPopup.contains(document.activeElement)) {
+        document.activeElement.blur();
+    }
+
+    cartPopup.classList.remove("active");
+
+    cartPopup.setAttribute("aria-hidden", "true");
+
+    // Return focus to the original Add to Cart button
+    if (previousFocus && previousFocus.isConnected) {
+        previousFocus.focus();
+    }
+
+    previousFocus = null;
+
+};
+
+
+// =====================================
+// 7. HANDLE ALL CLICK EVENTS
+// =====================================
+
+document.addEventListener("click", (event) => {
+
+    const target = event.target;
+
+    // ---------------------------------
+    // ADD TO CART
+    // ---------------------------------
+
+    const addButton = target.closest(".add-to-cart");
+
+    if (addButton) {
+
+        const flowerId = Number(addButton.dataset.id);
+
+        const selectedFlower = product.find(
+            (flower) => flower.id === flowerId
+        );
+
+        if (!selectedFlower) return;
+
+        addToCart(selectedFlower);
+
+        console.log(
+            "Added to cart:",
+            selectedFlower.name
+        );
+
+        openCartPopup(addButton);
+
+        return;
+
+    }
+
+
+    // ---------------------------------
+    // CONTINUE SHOPPING
+    // ---------------------------------
+
+    if (target.closest(".continue-shopping")) {
+
+        closeCartPopup();
+
+        return;
+
+    }
+
+
+    // ---------------------------------
+    // VIEW CART
+    // ---------------------------------
+
+    if (target.closest(".view-cart")) {
+
+        window.location.href = "cart.html";
+
+        return;
+
+    }
+
+
+    // ---------------------------------
+    // CLOSE POPUP BY CLICKING OVERLAY
+    // ---------------------------------
+
+    if (cartPopup && target === cartPopup) {
+
+        closeCartPopup();
+
+        return;
+
+    }
+
+
+    // ---------------------------------
+    // PRODUCT STAR RATINGS
+    // ---------------------------------
+
+    const ratingButton = target.closest(".stars button");
+
+    if (ratingButton) {
+
+        const rating = Number(ratingButton.dataset.rating);
+
+        const flowerId = Number(ratingButton.dataset.id);
+
+        if (
+            !Number.isInteger(rating) ||
+            rating < 1 ||
+            rating > 5 ||
+            !flowerId
+        ) {
+            return;
+        }
+
+        const starGroup = ratingButton.closest(".stars");
+
+        if (!starGroup) return;
 
         // Update star colours
-        stars.forEach((star) => {
+        starGroup.querySelectorAll("button").forEach((star) => {
 
             const starRating = Number(star.dataset.rating);
 
@@ -79,83 +276,66 @@ document.querySelectorAll(".stars button").forEach((button) => {
 
         });
 
-        // Update numerical rating
+        // Update displayed rating
         const ratingValue =
-            button.parentElement.querySelector(".rating-value");
+            starGroup.querySelector(".rating-value");
 
         if (ratingValue) {
             ratingValue.textContent = rating.toFixed(1);
         }
 
-        // Update saved ratings
+        // Save rating
         ratings[flowerId] = rating;
 
-        // Save ratings to LocalStorage
         localStorage.setItem(
             "productRatings",
             JSON.stringify(ratings)
         );
 
-        console.log(ratings);
+        console.log("Updated ratings:", ratings);
 
-    });
-
-});
-
-
-// =====================================
-// 5. CALCULATE AVERAGE RATING
-// =====================================
-
-const calculateAverage = (ratingList) => {
-
-    if (ratingList.length === 0) {
-        return 0;
     }
 
-    const total = ratingList.reduce((sum, rating) => {
-        return sum + rating;
-    }, 0);
-
-    return total / ratingList.length;
-
-};
-
-
-// Test average calculation
-const sampleRatings = [5, 3, 4];
-
-console.log(calculateAverage(sampleRatings)); // 4
-
-
-const searchBar = document.querySelector(".search-bar");
-searchBar.addEventListener("input", () => {
-    const searchText = searchBar.value;
-    displayProduct(searchText);
-})
-document.title = "bloom&blossom"
+});
 
 
 // =====================================
-// 6. HANDLE ADD TO CART
+// 8. CLOSE POPUP USING ESCAPE
 // =====================================
 
-document.addEventListener("click", (event) => {
+document.addEventListener("keydown", (event) => {
 
-    const button = event.target.closest(".add-to-cart");
+    if (event.key === "Escape" && cartPopup?.classList.contains("active")) {
 
-    if (!button) return;
+        closeCartPopup();
 
-    const flowerId = Number(button.dataset.id);
-
-    const selectedFlower = product.find(
-        (flower) => flower.id === flowerId
-    );
-
-    if (!selectedFlower) return;
-
-    addToCart(selectedFlower);
-
-    console.log("Added to cart:", selectedFlower.name);
+    }
 
 });
+
+
+// =====================================
+// 9. STICKY HEADER SCROLL EFFECT
+// =====================================
+
+const header = document.querySelector(".header");
+
+if (header) {
+
+    const handleScroll = () => {
+
+        header.classList.toggle(
+            "scrolled",
+            window.scrollY > 50
+        );
+
+    };
+
+    window.addEventListener("scroll", handleScroll, {
+        passive: true
+    });
+
+    // Apply correct state on page load
+    handleScroll();
+
+}
