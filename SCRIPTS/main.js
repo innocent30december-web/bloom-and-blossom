@@ -107,6 +107,31 @@ if (searchBar) {
 
 }
 
+// =====================================
+// 6. FILTER FLOWERS BY CATEGORY
+// =====================================
+
+const categoryButtons = document.querySelectorAll(
+    ".category-filters button"
+);
+
+let selectedCategory = "all";
+
+categoryButtons.forEach((button) => {
+
+    button.addEventListener("click", () => {
+
+        selectedCategory = button.dataset.category;
+
+        const searchText = searchBar ? searchBar.value.trim() : "";
+
+        displayProduct(searchText, selectedCategory);
+
+        restoreRatings();
+
+    });
+
+});
 
 // =====================================
 // 6. CART POPUP FUNCTIONS

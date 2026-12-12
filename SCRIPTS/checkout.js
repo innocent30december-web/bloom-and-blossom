@@ -132,6 +132,9 @@ checkoutForm.addEventListener("submit", (event) => {
     // Save the current order
     localStorage.setItem("order", JSON.stringify(order));
 
+    // Redirect to order success page
+    window.location.href = "order-success.html";
+
     console.log(localStorage.getItem("order"));
 
     // Retrieve the saved order
@@ -151,6 +154,12 @@ checkoutForm.addEventListener("submit", (event) => {
 
     // Save all orders
     localStorage.setItem("orders", JSON.stringify(savedOrders));
+
+    // Clear cart after successful order placement
+    localStorage.removeItem("cart");
+
+    // Redirect to order success page
+    window.location.href = "order-success.html";
 
     console.log("Total saved orders:", savedOrders.length);
     const allOrders = JSON.parse(localStorage.getItem("orders")) || [];

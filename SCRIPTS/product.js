@@ -45,7 +45,7 @@ export const product = [
 
 
 // Display products by category
-export const displayProduct = (searchText = "") => {
+export const displayProduct = (searchText = "", selectedCategory = "all") => {
 
     const display = document.querySelector(".product-sections");
 
@@ -65,7 +65,17 @@ export const displayProduct = (searchText = "") => {
 
     // Filter products using search text
     const filteredProducts = product.filter((flower) => {
-        return flower.name.toLowerCase().includes(searchText.toLowerCase());
+
+        const matchesSearch = flower.name
+            .toLowerCase()
+            .includes(searchText.toLowerCase());
+
+        const matchesCategory =
+            selectedCategory === "all" ||
+            flower.category === selectedCategory;
+
+        return matchesSearch && matchesCategory;
+
     });
 
     // Check whether any products match
